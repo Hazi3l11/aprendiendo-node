@@ -1,7 +1,8 @@
+import { PedidoModel } from "../../generated/prisma/models.js"
 import prisma from "../db.js"
 import { AppError } from "../errors/AppError.js"
 
-export async function crearPedido (id: number, cantidad: number){
+export async function crearPedido (id: number, cantidad: number): Promise<PedidoModel> {
     const producto = await prisma.producto.findUnique({
             where: {
                 id: id
@@ -40,5 +41,6 @@ export async function crearPedido (id: number, cantidad: number){
 
         return pedido
     })
+    return resultadoPedido
 
 }
